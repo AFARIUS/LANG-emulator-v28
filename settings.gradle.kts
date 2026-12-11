@@ -1,0 +1,1 @@
+rootProject.name = "LANG-emulator-v28"
