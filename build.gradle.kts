@@ -4,8 +4,8 @@ plugins {
     antlr
 }
 
-group = "ru.mirea.ikbo2025"
-version = "1.0-SNAPSHOT"
+group = "ikbo2025"
+version = "1.0"
 
 repositories {
     mavenCentral()
@@ -17,18 +17,27 @@ dependencies {
 
     testImplementation(platform("org.junit:junit-bom:5.10.0"))
     testImplementation("org.junit.jupiter:junit-jupiter")
+    testRuntimeOnly("org.junit.platform:junit-platform-launcher")
 }
 
 application {
-    mainClass.set("ru.mirea.ikbo2025.Main")
+    mainClass.set("Main")
 }
 
 tasks.generateGrammarSource {
     maxHeapSize = "64m"
-    arguments = arguments + listOf("-visitor", "-package", "ru.mirea.ikbo2025.parser")
-    outputDirectory = file("build/generated-src/antlr/main/ru/mirea/ikbo2025/parser")
+    arguments = arguments + listOf("-visitor")
+    packageName = "parser"
+    outputDirectory = file("build/generated-src/antlr/main/parser")
 }
 
+tasks.compileJava {
+    dependsOn(tasks.generateGrammarSource)
+}
+tasks.compileTestJava {
+    dependsOn(tasks.generateGrammarSource)
+}
 tasks.test {
+    dependsOn(tasks.generateGrammarSource)
     useJUnitPlatform()
 }

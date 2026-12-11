@@ -1,0 +1,5 @@
+123 -> valid_const;
+{
+  first_key: #[undefined_const];
+  Invalid_Name: 'value';
+}

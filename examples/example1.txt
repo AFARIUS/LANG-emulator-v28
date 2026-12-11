@@ -1,0 +1,22 @@
+2.5 -> scale_factor;
+8080 -> base_port;
+#[base_port] -> server_port;
+{
+  application: {
+    name: 'EnterpriseSystem';
+    version: '2.1.0';
+    network: {
+      port: #[server_port];
+      timeout: 30;
+      ssl_enabled: 'true';
+    };
+    ui: {
+      theme: 'dark';
+      scale: #[scale_factor];
+      font: {
+        family: 'Arial';
+        size: 12;
+      };
+    };
+  };
+}

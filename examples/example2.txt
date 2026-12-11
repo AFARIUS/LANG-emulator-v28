@@ -1,0 +1,19 @@
+0.00001 -> epsilon;
+1e6 -> max_iterations;
+{
+  pipeline: {
+    algorithm: 'gradient_descent';
+    parameters: {
+      learning_rate: #[epsilon];
+      max_steps: #[max_iterations];
+      tolerance: -1.5e-4;
+    };
+    dataset: {
+      name: 'sensor_data';
+      features: {
+        count: 128;
+        type: 'float32';
+      };
+    };
+  };
+}
